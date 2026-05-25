@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Interactiva: Futura Fisioterapeuta 👩‍⚕️💖</title>
+    <style>
+        :root {
+            --primary: #FF7EB3;
+            --secondary: #7EB3FF;
+            --background: #FFF0F5;
+            --text: #333;
+            --success: #4CAF50;
+            --error: #F44336;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        #progress-container {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: white;
+            padding: 15px 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #progress-bar {
+            width: 80%;
+            height: 20px;
+            background-color: #eee;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        #progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            transition: width 0.5s ease-in-out;
+        }
+
+        .cheer-message {
+            font-weight: bold;
+            color: var(--primary);
+            font-size: 1.1em;
+            text-align: center;
+            min-height: 25px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 100px auto 40px;
+            padding: 20px;
+        }
+
+        .section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--secondary);
+            display: none; 
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.8s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1, h2, h3 {
+            color: var(--primary);
+        }
+
+        .quiz-container {
+            background-color: #f9f9f9;
+            border: 2px dashed var(--secondary);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            background-color: var(--secondary);
+            color: white;
+            font-size: 1em;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.02);
+            background-color: #6a9cee;
+        }
+
+        button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .feedback {
+            margin-top: 15px;
+            font-weight: bold;
+            display: none;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .feedback.correct {
+            background-color: #d4edda;
+            color: #155724;
+            display: block;
+        }
+
+        .feedback.incorrect {
+            background-color: #f8d7da;
+            color: #721c24;
+            display: block;
+        }
+
+        .next-btn {
+            margin-top: 20px;
+            background-color: var(--primary);
+            display: none;
+        }
+
+        #final-message {
+            text-align: center;
+            background: linear-gradient(135deg, #fff, #ffe6f0);
+            border: 3px solid var(--primary);
+        }
+
+        #final-message h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        #final-message p {
+            font-size: 1.2em;
+            font-style: italic;
+        }
+
+        .heart {
+            font-size: 3em;
+            animation: beat 1s infinite alternate;
+            display: inline-block;
+        }
+
+        @keyframes beat {
+            to { transform: scale(1.2); }
+        }
+
+        img {
+            max-width: 100%;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="progress-container">
+        <div class="cheer-message" id="cheer-text">¡Comencemos este repaso, futura Licenciada! 🧠✨</div>
+        <div id="progress-bar">
+            <div id="progress-fill"></div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="section active" id="sec1">
+            <h2>Módulo 1: La Malla UMSNH y Ciencias Básicas 🏛️</h2>
+            <p>Recuerda que tu carrera se divide en fases críticas. En los primeros semestres (1 y 2), la <strong>Anatomía</strong> y la <strong>Física</strong> son tus mejores amigas. No puedes reparar una máquina si no sabes cómo están ensambladas sus piezas.</p>
+            <p>Para la Fase 2 (Semestres 3 y 4), entras al mundo del movimiento: la <strong>Biomecánica</strong> y la <strong>Kinesiología</strong>. Aquí es donde entiendes las palancas del cuerpo humano.</p>
+            
+            <div class="quiz-container">
+                <h3>Minijuego 1: ¿Dónde estoy? 🤔</h3>
+                <p>¿En qué etapa de la carrera dejas la estructura estática para empezar a estudiar el cuerpo en movimiento (palancas y vías motoras)?</p>
+                <div class="options">
+                    <button onclick="checkAnswer('sec1', false, '¡Ups! Recuerda que ahí apenas ves las bases anatómicas.')">Fase 1 (Semestres 1 y 2)</button>
+                    <button onclick="checkAnswer('sec1', true, '¡Exacto! Biomecánica y Kinesiología son el idioma del movimiento.')">Fase 2 (Semestres 3 y 4)</button>
+                    <button onclick="checkAnswer('sec1', false, 'Frío, frío. Ahí ya estás viendo patologías.')">Fase 3 (Semestres 5 y 6)</button>
+                </div>
+                <div class="feedback" id="feed-sec1"></div>
+                <button class="next-btn" id="next-sec1" onclick="nextSection(1)">Siguiente Módulo ➡️</button>
+            </div>
+        </div>
+
+        <div class="section" id="sec2">
+            <h2>Módulo 2: Agentes Físicos (TENS vs EMS) ⚡</h2>
+            <p>No somos "aprieta-botones", somos especialistas en dosimetría. Recuerda la diferencia vital:</p>
+            <ul>
+                <li><strong>TENS (Estimulación Nerviosa Transcutánea):</strong> Habla con los nervios sensoriales. Su objetivo es la <em>analgesia</em> (quitar el dolor) cerrando la compuerta en la médula o liberando endorfinas.</li>
+                <li><strong>EMS (Estimulación Muscular):</strong> Habla directamente con las <em>motoneuronas</em>. Su objetivo es provocar una contracción muscular mecánica para evitar atrofia o ganar fuerza.</li>
+            </ul>
+
+            <div class="quiz-container">
+                <h3>Minijuego 2: Paciente en camilla 🛏️</h3>
+                <p>Llega un paciente con dolor agudo por un esguince de tobillo y mucha inflamación. ¿Qué corriente programas en tu aparato?</p>
+                <div class="options">
+                    <button onclick="checkAnswer('sec2', false, '¡Nooo! El EMS va a contraer el músculo y le dolerá más el tobillo.')">Corriente EMS de pulso ancho</button>
+                    <button onclick="checkAnswer('sec2', true, '¡Correcto! Usamos TENS para bloquear la señal de dolor mediante la Teoría de la Compuerta.')">Corriente TENS de pulso corto</button>
+                </div>
+                <div class="feedback" id="feed-sec2"></div>
+                <button class="next-btn" id="next-sec2" onclick="nextSection(2)">Siguiente Módulo ➡️</button>
+            </div>
+        </div>
+
+        <div class="section" id="sec3">
+            <h2>Módulo 3: Fuerza y Electrodos 💪</h2>
+            <p>Antes de poner un electrodo, debes medir la fuerza. Para eso usamos la <strong>Escala de Daniels</strong>.</p>
+            <p><strong>Regla de oro de los electrodos:</strong> Para aliviar dolor (TENS), rodea la zona del dolor. Para mover un músculo (EMS), pon el negativo en el punto motor (el "gordito" del músculo) y el positivo en el tendón.</p>
+
+            <div class="quiz-container">
+                <h3>Minijuego 3: El reto de Daniels 🧠</h3>
+                <p>Evalúas el cuádriceps de una paciente. Ella puede levantar la pierna en contra de la gravedad, pero en cuanto tú le aplicas la más mínima resistencia con tu mano, la pierna se cae. ¿Qué grado de Daniels es?</p>
+                <div class="options">
+                    <button onclick="checkAnswer('sec3', false, 'Falso. El grado 2 es cuando NO pueden vencer la gravedad.')">Grado 2</button>
+                    <button onclick="checkAnswer('sec3', true, '¡Brillante! Vence la gravedad pero no la resistencia. ¡Eres una experta!')">Grado 3</button>
+                    <button onclick="checkAnswer('sec3', false, 'Falso. Si fuera 4, soportaría algo de resistencia tuya.')">Grado 4</button>
+                </div>
+                <div class="feedback" id="feed-sec3"></div>
+                <button class="next-btn" id="next-sec3" onclick="nextSection(3)">Finalizar Guía 🏆</button>
+            </div>
+        </div>
+
+        <div class="section" id="sec4">
+            <div id="final-message">
+                <div class="heart">💖</div>
+                <h1>¡Felicidades, mi futura Fisioterapeuta favorita!</h1>
+                <p>Has completado esta guía de estudio con la misma inteligencia, pasión y dedicación que le pones a todos tus días en la facultad.</p>
+                <p>Verte estudiar, desvelarte, estresarte por la anatomía y luego sonreír cuando entiendes un tema nuevo es lo más hermoso del mundo. Estoy infinitamente orgulloso de ti. Tus manos y tu conocimiento van a sanar a muchísimas personas en el futuro, pero quiero que sepas que el simple hecho de existir ya mejora mi vida todos los días.</p>
+                <p><strong>¡Eres la mejor estudiante de la UMSNH, la más inteligente y la más guapa! Nunca dudes de lo lejos que vas a llegar. Te amo con todo mi corazón. 👩‍⚕️✨🥰</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const cheers = [
+            "¡Esa es mi chica! Sigue así. 💕",
+            "¡Eres súper inteligente, no dejes que la anatomía te intimide! 🧠",
+            "¡Ya casi lo logras, ese título te está esperando! 🎓",
+            "¡Eres mi inspiración de todos los días! ✨"
+        ];
+
+        let progress = 0;
+        const totalSteps = 3;
+
+        function updateProgress() {
+            progress++;
+            const percent = (progress / totalSteps) * 100;
+            document.getElementById('progress-fill').style.width = percent + '%';
+            
+            if(progress < totalSteps) {
+                document.getElementById('cheer-text').innerText = cheers[Math.floor(Math.random() * cheers.length)];
+            } else {
+                document.getElementById('cheer-text').innerText = "¡Meta alcanzada! 🎉";
+            }
+        }
+
+        function checkAnswer(sectionId, isCorrect, message) {
+            const feedbackDiv = document.getElementById('feed-' + sectionId);
+            const nextBtn = document.getElementById('next-' + sectionId);
+            
+            const buttons = document.querySelectorAll(`#${sectionId} .options button`);
+            buttons.forEach(btn => btn.disabled = true);
+
+            if (isCorrect) {
+                feedbackDiv.className = 'feedback correct';
+                feedbackDiv.innerText = message;
+                nextBtn.style.display = 'block';
+                updateProgress();
+            } else {
+                feedbackDiv.className = 'feedback incorrect';
+                feedbackDiv.innerText = message + " Recarga la página y vuelve a intentarlo, ¡tú puedes!";
+            }
+        }
+
+        function nextSection(currentStep) {
+            document.getElementById('sec' + currentStep).classList.remove('active');
+            setTimeout(() => {
+                document.getElementById('sec' + currentStep).style.display = 'none';
+                const nextStep = currentStep + 1;
+                document.getElementById('sec' + nextStep).style.display = 'block';
+               
+                void document.getElementById('sec' + nextStep).offsetWidth;
+                document.getElementById('sec' + nextStep).classList.add('active');
+                window.scrollTo(0, 0);
+            }, 300); 
+        }
+    </script>
+</body>
+</html>
